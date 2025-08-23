@@ -1,4 +1,17 @@
 #include "projet.h"
+#include <string>
+#include <vector>
+#include <algorithm>
+
+objectif::objectif(std::string nom, bool complete){
+	s_nom = nom;
+	s_complete = complete;
+}
+
+bool objectif::operator==(const objectif &obj) const {
+	//remplacer par id plus tard
+	return s_nom == obj.s_nom;
+}
 
 Projet::Projet(std::string nom, std::string description, int progression, int priorite){
 	o_nom = nom;
@@ -9,7 +22,7 @@ Projet::Projet(std::string nom, std::string description, int progression, int pr
 }
 
 bool Projet::operator==(const Projet &prt) const {
-			//Remplacer par id plus tard
+			//remplacer par id plus tard
 			return prt.get_nom() == o_nom;
 		}
 
@@ -36,6 +49,16 @@ int Projet::changer_progression(int nouvelle_progression){
 	}
 }
 
+int Projet::ajouter_objectif(objectif obj){
+	o_objectifs.push_back(obj);
+	return 0;
+}
+
+int Projet::supprimer_objectif(objectif obj){
+	o_objectifs.erase(std::remove(o_objectifs.begin(), o_objectifs.end(), obj), o_objectifs.end());
+	return 0;
+}
+
 std::string Projet::get_nom() const{
 	return o_nom;
 }
@@ -50,4 +73,8 @@ int Projet::get_progression(){
 
 int Projet::get_priorite(){
 	return o_priorite;
+}
+
+std::vector<objectif> Projet::get_objectifs(){
+	return o_objectifs;
 }
