@@ -15,10 +15,7 @@ class Profil{
 		Profil(std::string nom);
 		int ajouterProjet(Projet projet);
 		int supprimerProjet(Projet projet);
-		bool operator==(const Projet &prt) const {
-			//Remplacer par id plus tard
-			return prt.get_nom() == o_nom;
-		}
+		bool operator==(const Projet &prt) const;
 };
 
 #endif

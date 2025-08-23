@@ -10,6 +10,11 @@ int Profil::ajouterProjet(Projet projet){
 	return 0;
 }
 
+bool Profil::operator==(const Projet &prt) const {
+	//Remplacer par id plus tard
+	return prt.get_nom() == o_nom;
+}
+
 int Profil::supprimerProjet(Projet projet){
 	o_projets.erase(std::remove(o_projets.begin(), o_projets.end(), projet), o_projets.end());
 	return 0;
