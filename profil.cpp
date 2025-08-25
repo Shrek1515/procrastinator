@@ -3,7 +3,10 @@
 
 Profil::Profil(std::string nom){
 	o_nom = nom;
+	o_id = ++ID;
 }
+
+int Profil::ID = 0;
 
 int Profil::ajouterProjet(Projet projet){
 	o_projets.push_back(projet);
@@ -12,7 +15,7 @@ int Profil::ajouterProjet(Projet projet){
 
 bool Profil::operator==(const Projet &prt) const {
 	//Remplacer par id plus tard
-	return prt.get_nom() == o_nom;
+	return prt.get_id() == o_id;
 }
 
 int Profil::supprimerProjet(Projet projet){
